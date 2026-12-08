@@ -404,6 +404,18 @@ sealed class StringRes(val en: String, val sl: String, val lv: String) {
         lv = "Project Gutenberg OPDS kataloga pārlūkošana"
     )
 
+    data object CorsBridgeArticleTitle : StringRes(
+        en = "Your home server says no: a browser extension as a CORS bridge",
+        sl = "Domači strežnik reče ne: razširitev brskalnika kot most za CORS",
+        lv = "Mājas serveris saka nē: pārlūka paplašinājums kā CORS tilts"
+    )
+
+    data object CorsBridgeArticleDesc : StringRes(
+        en = "Self-hosted book servers send no CORS headers, so Parrot's web app couldn't read from them, and a home server is out of reach for a public https page anyway. How Parrot Connector, a small Manifest V3 extension, fetches for the page: one approval per origin, one Port per request, base64 chunks with flow control, a 20 second keep-alive, and the redirect gap I accepted.",
+        sl = "Strežniki za knjige, ki jih gostiš sam, ne pošiljajo glav CORS, zato jih Parrotova spletna aplikacija ni mogla brati, domači strežnik pa je za javno stran na https tako ali tako nedosegljiv. Kako Parrot Connector, majhna razširitev Manifest V3, prenaša namesto strani: ena odobritev na izvor, en Port na zahtevo, kosi v base64 z nadzorom pretoka, ohranjanje pri življenju vsakih 20 sekund in vrzel pri preusmeritvah, ki sem jo sprejel.",
+        lv = "Pašmitinātie grāmatu serveri nesūta CORS galvenes, tāpēc Parrot tīmekļa lietotne nevarēja no tiem lasīt, un mājas serveris publiskai https lapai tik un tā nav sasniedzams. Kā Parrot Connector, neliels Manifest V3 paplašinājums, veic pieprasījumus lapas vietā: viena atļauja katram izcelsmes avotam, viens Port katram pieprasījumam, base64 gabali ar plūsmas kontroli, uzturēšana ik pēc 20 sekundēm un pāradresāciju plaisa, ko pieņēmu."
+    )
+
     data object ScreenReaderArticleTitle : StringRes(
         en = "A canvas has no buttons: screen readers and Compose for the web",
         sl = "Platno nima gumbov: bralniki zaslona in Compose za splet",

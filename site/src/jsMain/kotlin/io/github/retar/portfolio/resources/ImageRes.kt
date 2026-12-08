@@ -7,6 +7,7 @@ enum class ImageRes(
 ) {
 
     ParrotWebLibrary("/parrot/parrot-web-library.webp", 1056, 640),
+    CorsBridgeArticle("/articles/browser_extension_cors_bridge.webp", 640, 353),
     ScreenReaderArticle("/articles/compose_web_screen_reader.webp", 640, 353),
     ColdStartArticle("/articles/cold_start_baseline_profile.webp", 640, 353),
     WebVoicesArticle("/articles/neural_voices_browser.webp", 640, 353),
