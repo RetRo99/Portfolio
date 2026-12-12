@@ -231,9 +231,9 @@ sealed class StringRes(val en: String, val sl: String, val lv: String) {
     )
 
     data object ParrotFeature6Desc : StringRes(
-        en = "No server? Parrot Cloud keeps your books, reading position, highlights and statistics in sync on every device you sign in to. In early access.",
-        sl = "Nimate strežnika? Parrot Cloud sinhronizira vaše knjige, mesto branja, poudarke in statistiko na vseh napravah, v katere se prijavite. V zgodnjem dostopu.",
-        lv = "Nav servera? Parrot Cloud sinhronizē jūsu grāmatas, lasīšanas vietu, izcēlumus un statistiku visās ierīcēs, kurās piesakāties. Agrīnajā piekļuvē."
+        en = "No server? Parrot Cloud keeps your reading position, highlights, notes and statistics in sync on every device you sign in to. Free and open to everyone.",
+        sl = "Nimate strežnika? Parrot Cloud sinhronizira vaše mesto branja, poudarke, zapiske in statistiko na vseh napravah, v katere se prijavite. Brezplačen in odprt za vse.",
+        lv = "Nav servera? Parrot Cloud sinhronizē jūsu lasīšanas vietu, izcēlumus, piezīmes un statistiku visās ierīcēs, kurās piesakāties. Bez maksas un atvērts visiem."
     )
 
     data object ParrotFeature7Title : StringRes(
@@ -765,9 +765,9 @@ sealed class StringRes(val en: String, val sl: String, val lv: String) {
     )
 
     data object Parrot1Intro : StringRes(
-        en = "Parrot 1.0 is out, on Google Play and on the web at parrotapp.dev. It now also speaks German, Spanish and French.",
-        sl = "Parrot 1.0 je izšel, v Google Play in na spletu na parrotapp.dev. Zdaj govori tudi nemško, špansko in francosko.",
-        lv = "Parrot 1.0 ir klāt Google Play un tīmeklī parrotapp.dev. Tagad tas runā arī vāciski, spāniski un franciski."
+        en = "Parrot 1.0 is out, on Google Play and on the web at parrotapp.dev. The app now speaks 21 languages.",
+        sl = "Parrot 1.0 je izšel, v Google Play in na spletu na parrotapp.dev. Aplikacija zdaj govori 21 jezikov.",
+        lv = "Parrot 1.0 ir klāt Google Play un tīmeklī parrotapp.dev. Lietotne tagad runā 21 valodā."
     )
 
     data object Parrot1PackageNote : StringRes(

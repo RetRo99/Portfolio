@@ -17,7 +17,7 @@ object ParrotRes {
     val releases = listOf(
         ParrotRelease(
             version = "1.0.0",
-            date = "2026-11-20",
+            date = "2026-12-12",
             features = listOf(
                 "Sync your reading place with a KOReader sync server",
                 "Parrot Cloud is open to everyone, free",
@@ -26,7 +26,9 @@ object ParrotRes {
                 "Look up words in any dictionary app and translate selections",
                 "Import FB2, TXT, HTML and Word books",
                 "Custom headers and a home address for your servers",
-                "Now in German, Spanish and French"
+                "The app now speaks 21 languages: German, Spanish, French, Italian, Portuguese, Slovenian, Dutch, Polish, Swedish, Danish, Norwegian, Finnish, Czech, Hungarian, Romanian, Ukrainian, Russian, Turkish, Greek and Croatian, besides English",
+                "Storyteller and Audiobookshelf books open at the saved place the first time",
+                "Read-along length and time left come from the narration"
             ),
             improvements = listOf(
                 "Natural voices start much faster in the web app",
