@@ -404,6 +404,18 @@ sealed class StringRes(val en: String, val sl: String, val lv: String) {
         lv = "Project Gutenberg OPDS kataloga pārlūkošana"
     )
 
+    data object DroidSimArticleTitle : StringRes(
+        en = "DroidSim: running a real Android app on a Mac without an emulator",
+        sl = "DroidSim: prava aplikacija za Android na Macu brez emulatorja",
+        lv = "DroidSim: īsta Android lietotne Mac datorā bez emulatora"
+    )
+
+    data object DroidSimArticleDesc : StringRes(
+        en = "Google's Android CLI hides a simulator called DroidSim that runs one Android app as a plain macOS process, with no VM. I ran Parrot on it for 22 rounds: what worked, what needed a patch, what is impossible, why the engine kept dying of SIGPIPE, and where it fits next to an emulator.",
+        sl = "Googlov Android CLI skriva simulator DroidSim, ki eno aplikacijo za Android poganja kot navaden proces v macOS, brez virtualnega stroja. Parrot sem na njem pognal v 22 krogih: kaj je delovalo, kaj je potrebovalo popravek, kaj je nemogoče, zakaj je pogon kar naprej umiral zaradi SIGPIPE in kje ima mesto ob emulatorju.",
+        lv = "Google Android CLI slēpj simulatoru DroidSim, kas palaiž vienu Android lietotni kā parastu macOS procesu, bez virtuālās mašīnas. Es to izmēģināju ar Parrot 22 kārtās: kas strādāja, kam vajadzēja ielāpu, kas nav iespējams, kāpēc dzinējs atkal un atkal nomira no SIGPIPE un kur tas der līdzās emulatoram."
+    )
+
     data object CorsBridgeArticleTitle : StringRes(
         en = "Your home server says no: a browser extension as a CORS bridge",
         sl = "Domači strežnik reče ne: razširitev brskalnika kot most za CORS",

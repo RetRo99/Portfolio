@@ -9,6 +9,7 @@ object LinkRes {
     }
 
     object Internal {
+        const val DroidSimArticle = "/blog/droidsim-android-app-on-mac"
         const val CorsBridgeArticle = "/blog/browser-extension-cors-bridge"
         const val ScreenReaderArticle = "/blog/compose-multiplatform-web-screen-reader"
         const val ColdStartArticle = "/blog/android-cold-start-baseline-profile"
