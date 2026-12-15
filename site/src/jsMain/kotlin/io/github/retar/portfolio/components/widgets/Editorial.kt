@@ -222,9 +222,11 @@ val ArticleRowStyle = CssStyle {
         val palette = sitePalette()
         Modifier.styleModifier {
             property("display", "grid")
-            property("grid-template-columns", "minmax(0, 1fr)")
+            // Thumbnail beside the text even on phones, so a card stays short.
+            property("grid-template-columns", "104px minmax(0, 1fr)")
             property("gap", "1rem")
-            property("padding", "1.5rem 0")
+            property("align-items", "start")
+            property("padding", "1.25rem 0")
             property("border-top", "1px solid ${palette.border}")
             property("color", "inherit")
         }
@@ -233,7 +235,7 @@ val ArticleRowStyle = CssStyle {
         Modifier.styleModifier {
             property("grid-template-columns", "180px minmax(0, 1fr)")
             property("gap", "1.75rem")
-            property("align-items", "start")
+            property("padding", "1.5rem 0")
         }
     }
     hover {
@@ -302,7 +304,16 @@ fun ArticleRow(
                     property("transition", "color 160ms ease")
                 },
             )
-            SpanText(text = description, modifier = BodyStyle.toModifier())
+            SpanText(
+                text = description,
+                modifier = BodyStyle.toModifier().styleModifier {
+                    property("display", "-webkit-box")
+                    property("-webkit-box-orient", "vertical")
+                    property("-webkit-line-clamp", "3")
+                    property("line-height", "1.5")
+                    property("overflow", "hidden")
+                },
+            )
             SpanText(
                 text = "$readLabel →",
                 modifier = MonoEyebrowStyle.toModifier().styleModifier { property("margin-top", "0.25rem") },
