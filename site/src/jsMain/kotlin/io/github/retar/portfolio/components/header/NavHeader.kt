@@ -214,7 +214,9 @@ private fun mobileMenuStops(): List<HTMLElement> =
     listOfNotNull(document.getElementById(MENU_BUTTON_ID) as? HTMLElement) +
         document.querySelectorAll("#$MOBILE_NAV_ID a").asList().mapNotNull { it as? HTMLElement }
 
-val NavHeaderHeight by StyleVariable<CSSLengthValue>(prefix = "site", defaultFallback = 0.px)
+// Fallback is the measured header height: the ResizeObserver below sets the real value only after the
+// first render, and a fresh load with a #section link jumps before that, so 0px left it under the header.
+val NavHeaderHeight by StyleVariable<CSSLengthValue>(prefix = "site", defaultFallback = 76.px)
 
 val ProfileImageStyle = CssStyle {
     base {
