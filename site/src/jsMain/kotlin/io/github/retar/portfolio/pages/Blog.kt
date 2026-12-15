@@ -19,7 +19,7 @@ import io.github.retar.portfolio.resources.StringRes
 import io.github.retar.portfolio.seo.Seo
 import io.github.retar.portfolio.styles.DisplayStyle
 import io.github.retar.portfolio.styles.H1Text
-import io.github.retar.portfolio.styles.MonoEyebrowStyle
+import io.github.retar.portfolio.styles.SectionLabelStyle
 import io.github.retar.portfolio.styles.SubtitleStyle
 import io.github.retar.portfolio.styles.eyebrowText
 import org.jetbrains.compose.web.dom.Div
@@ -47,7 +47,7 @@ fun BlogPage() {
                 property("padding-block", "clamp(2.5rem, 7vw, 6rem) clamp(1.5rem, 4vw, 3rem)")
             }.toAttrs(),
         ) {
-            SpanText(text = StringRes.NotesEyebrow.value.eyebrowText(), modifier = MonoEyebrowStyle.toModifier().rise(0))
+            SpanText(text = StringRes.NotesEyebrow.value.eyebrowText(), modifier = SectionLabelStyle.toModifier().rise(0))
             H1Text(text = StringRes.NotesTitle.value, modifier = DisplayStyle.toModifier().rise(1))
             SpanText(
                 text = StringRes.NotesSubtitle.value,
