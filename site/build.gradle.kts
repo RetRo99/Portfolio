@@ -266,7 +266,7 @@ val generateNotesFeed by tasks.registering {
             |<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
             |  <channel>
             |    <title>Rok Retar · Engineering notes</title>
-            |    <link>https://www.retar.app/#notes</link>
+            |    <link>https://www.retar.app/blog</link>
             |    <atom:link href="https://www.retar.app/feed.xml" rel="self" type="application/rss+xml"/>
             |    <description>Write-ups of problems Rok Retar solved in Kotlin, Kotlin Multiplatform and Kobweb, with the code.</description>
             |    <language>en</language>

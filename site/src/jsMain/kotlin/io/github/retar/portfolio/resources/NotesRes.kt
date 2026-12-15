@@ -8,6 +8,9 @@ class Note(
 )
 
 object NotesRes {
+    /** How many of the newest notes the home page shows; the rest are on /blog. */
+    const val LANDING_COUNT = 3
+
     /** Newest first. The order drives the home page list and each note's "next note" link. */
     val all = listOf(
         Note(

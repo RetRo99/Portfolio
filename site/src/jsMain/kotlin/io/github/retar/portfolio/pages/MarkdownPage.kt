@@ -19,6 +19,7 @@ import com.varabyte.kobweb.silk.style.toModifier
 import io.github.retar.portfolio.Language
 import io.github.retar.portfolio.components.widgets.formatLongDate
 import io.github.retar.portfolio.components.widgets.rise
+import io.github.retar.portfolio.resources.LinkRes
 import io.github.retar.portfolio.resources.StringRes
 import io.github.retar.portfolio.styles.MonoEyebrowStyle
 import com.varabyte.kobweb.core.layout.Layout
@@ -107,7 +108,7 @@ fun MarkdownPage(content: @Composable () -> Unit) {
                       "@type": "ListItem",
                       "position": 2,
                       "name": "Engineering Notes",
-                      "item": "https://www.retar.app/#notes"
+                      "item": "https://www.retar.app/blog"
                     },
                     {
                       "@type": "ListItem",
@@ -142,7 +143,7 @@ fun MarkdownPage(content: @Composable () -> Unit) {
             }.toAttrs(),
         ) {
             Link(
-                path = "/${PortfolioSectionId.Blog.path}",
+                path = LinkRes.Internal.Notes,
                 text = "← ${StringRes.ArticleBack.value}",
                 modifier = MonoEyebrowStyle.toModifier().textDecorationLine(TextDecorationLine.None),
             )
@@ -197,7 +198,7 @@ private fun NextNote(note: Note) {
         }
         Div(attrs = Modifier.classNames("next-note-meta").toAttrs()) {
             Link(
-                path = "/${PortfolioSectionId.Blog.path}",
+                path = LinkRes.Internal.Notes,
                 text = "← ${StringRes.ArticleBack.value}",
                 modifier = MonoEyebrowStyle.toModifier().textDecorationLine(TextDecorationLine.None),
             )

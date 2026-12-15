@@ -504,7 +504,7 @@ private fun ArticlesSection() {
                 )
             }
             Div {
-                NotesRes.all.forEach { note ->
+                NotesRes.all.take(NotesRes.LANDING_COUNT).forEach { note ->
                     ArticleRow(
                         title = note.title.value,
                         description = note.description.value,
@@ -513,6 +513,13 @@ private fun ArticlesSection() {
                         readLabel = StringRes.CtaReadNote.value,
                     )
                 }
+            }
+            if (NotesRes.all.size > NotesRes.LANDING_COUNT) {
+                TextLink(
+                    url = LinkRes.Internal.Notes,
+                    label = StringRes.NotesSeeAll(NotesRes.all.size).value,
+                    onClick = { trackEvent("notes-see-all") },
+                )
             }
         }
     }

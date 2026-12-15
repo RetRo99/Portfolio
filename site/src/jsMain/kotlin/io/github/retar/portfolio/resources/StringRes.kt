@@ -572,6 +572,12 @@ sealed class StringRes(val en: String, val sl: String, val lv: String) {
         lv = "Visas piezīmes"
     )
 
+    data class NotesSeeAll(val count: Int) : StringRes(
+        en = "All $count notes →",
+        sl = "Vseh $count zapisov →",
+        lv = "Visas $count piezīmes →"
+    )
+
     data class ArticleMinutes(val minutes: Int) : StringRes(
         en = "$minutes min read",
         sl = "$minutes min branja",
