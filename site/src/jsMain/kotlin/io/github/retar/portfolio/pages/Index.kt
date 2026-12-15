@@ -22,6 +22,7 @@ import io.github.retar.portfolio.components.widgets.PhoneRowItemStyle
 import io.github.retar.portfolio.components.widgets.PhoneRowStyle
 import io.github.retar.portfolio.components.widgets.PhoneShot
 import io.github.retar.portfolio.components.widgets.PrimaryButton
+import io.github.retar.portfolio.components.widgets.OutlineButton
 import io.github.retar.portfolio.components.widgets.ResumeDownloadButton
 import io.github.retar.portfolio.components.widgets.TextLink
 import io.github.retar.portfolio.components.widgets.rise
@@ -515,11 +516,13 @@ private fun ArticlesSection() {
                 }
             }
             if (NotesRes.all.size > NotesRes.LANDING_COUNT) {
-                TextLink(
-                    url = LinkRes.Internal.Notes,
-                    label = StringRes.NotesSeeAll(NotesRes.all.size).value,
-                    onClick = { trackEvent("notes-see-all") },
-                )
+                Div(attrs = Modifier.styleModifier { property("margin-top", "0.5rem") }.toAttrs()) {
+                    OutlineButton(
+                        url = LinkRes.Internal.Notes,
+                        label = StringRes.NotesSeeAll(NotesRes.all.size).value,
+                        onClick = { trackEvent("notes-see-all") },
+                    )
+                }
             }
         }
     }
