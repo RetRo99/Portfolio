@@ -172,7 +172,16 @@
 /* Section links: a quiet "#" after each heading that copies a deep link. */
 .prose h2[id], .prose h3[id] { scroll-margin-top: 6rem; }
 .prose .heading-anchor {
-    margin-left: 0.4em;
+    /* A 24px square hit area around the small "#", without making the heading line taller. */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
+    vertical-align: middle;
+    line-height: 1;
+    margin-left: 0.3em;
+    border-radius: 6px;
     font-family: "Geist Mono", ui-monospace, monospace;
     font-size: 0.6em;
     color: var(--ink-2);
@@ -180,7 +189,10 @@
     opacity: 0;
     transition: opacity 160ms ease, color 160ms ease;
 }
-.prose h2:hover .heading-anchor, .prose h3:hover .heading-anchor, .prose .heading-anchor:focus-visible { opacity: 1; }
+.prose h2:hover .heading-anchor, .prose h3:hover .heading-anchor,
+.prose h2:focus-within .heading-anchor, .prose h3:focus-within .heading-anchor,
+.prose .heading-anchor:focus-visible { opacity: 1; }
+.prose .heading-anchor:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; color: var(--accent); }
 .prose .heading-anchor:hover { color: var(--accent); }
 .prose .heading-anchor.copied { opacity: 1; color: var(--accent); }
 .prose .heading-anchor.copied::after { content: " ✓"; }
