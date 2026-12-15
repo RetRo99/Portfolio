@@ -25,6 +25,7 @@ import com.varabyte.kobweb.compose.ui.Alignment
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.toAttrs
 import com.varabyte.kobweb.compose.ui.modifiers.attr
+import com.varabyte.kobweb.compose.ui.modifiers.id
 import com.varabyte.kobweb.compose.ui.modifiers.onKeyDown
 import com.varabyte.kobweb.compose.ui.thenIf
 import org.jetbrains.compose.web.dom.Span
@@ -110,6 +111,7 @@ import org.jetbrains.compose.web.css.vh
 import org.jetbrains.compose.web.css.vw
 import org.w3c.dom.HTMLElement
 import org.w3c.dom.Element
+import org.w3c.dom.asList
 import io.github.retar.portfolio.utils.spillTheme
 import kotlin.js.json
 
@@ -199,6 +201,18 @@ private fun Modifier.headerButton(label: String, onActivate: () -> Unit): Modifi
             }
         }
 
+private const val MENU_BUTTON_ID = "mobile-menu-button"
+private const val MOBILE_NAV_ID = "mobile-nav"
+
+private fun focusById(id: String) {
+    (document.getElementById(id) as? HTMLElement)?.focus()
+}
+
+/** Everything Tab can reach while the mobile menu is open: the menu button, then the dropdown's links. */
+private fun mobileMenuStops(): List<HTMLElement> =
+    listOfNotNull(document.getElementById(MENU_BUTTON_ID) as? HTMLElement) +
+        document.querySelectorAll("#$MOBILE_NAV_ID a").asList().mapNotNull { it as? HTMLElement }
+
 val NavHeaderHeight by StyleVariable<CSSLengthValue>(prefix = "site", defaultFallback = 0.px)
 
 val ProfileImageStyle = CssStyle {
@@ -215,6 +229,17 @@ val ProfileImageStyle = CssStyle {
 @Composable
 fun NavHeader() {
     var isMenuOpen by remember { mutableStateOf(false) }
+    // Closing from the menu itself hands focus back to the button; the language menu closes it without.
+    var refocusMenuButton by remember { mutableStateOf(0) }
+    val closeMenu = { isMenuOpen = false; refocusMenuButton++; Unit }
+    // After recomposition: the button is re-rendered while the menu closes and would drop focus set earlier.
+    LaunchedEffect(refocusMenuButton) {
+        if (refocusMenuButton > 0) focusById(MENU_BUTTON_ID)
+    }
+
+    LaunchedEffect(isMenuOpen) {
+        if (isMenuOpen) (document.querySelector("#$MOBILE_NAV_ID a") as? HTMLElement)?.focus()
+    }
 
     val palette = sitePalette()
     val router = rememberPageContext().router
@@ -251,6 +276,23 @@ fun NavHeader() {
                 property("margin-inline", "auto")
                 property("padding-inline", "clamp(1rem, 4vw, 2.5rem)")
                 property("box-sizing", "border-box")
+            }
+            .onKeyDown { event ->
+                if (!isMenuOpen) return@onKeyDown
+                if (event.key == "Escape") {
+                    closeMenu()
+                } else if (event.key == "Tab") {
+                    // Keep Tab and Shift+Tab inside the open menu.
+                    val stops = mobileMenuStops()
+                    val i = stops.indexOf(document.activeElement)
+                    val next = when {
+                        i < 0 -> 0
+                        event.shiftKey -> (i - 1 + stops.size) % stops.size
+                        else -> (i + 1) % stops.size
+                    }
+                    event.preventDefault()
+                    stops[next].focus()
+                }
             },
         contentAlignment = Alignment.Center,
         ref = ref { element -> headerElement = element }
@@ -335,6 +377,8 @@ fun NavHeader() {
                         attrs = MenuIconStyle
                             .toModifier()
                             .color(palette.textSecondary)
+                            .id(MENU_BUTTON_ID)
+                            .attr("aria-controls", MOBILE_NAV_ID)
                             .attr("aria-expanded", isMenuOpen.toString())
                             .headerButton(menuLabel) {
                                 isMenuOpen = !isMenuOpen
@@ -349,7 +393,7 @@ fun NavHeader() {
         }
 
         if (isMenuOpen) {
-            MobileNavDropdown(onClose = { isMenuOpen = false })
+            MobileNavDropdown(onClose = closeMenu)
         }
     }
 }
@@ -475,6 +519,7 @@ private fun MobileNavDropdown(onClose: () -> Unit) {
 
     Column(
         modifier = DropdownStyle.toModifier()
+            .id(MOBILE_NAV_ID)
             .position(Position.Absolute)
             .top(100.percent)
             .left(0.px)
@@ -630,9 +675,35 @@ private fun LanguageSwitcher(
     LaunchedEffect(currentPath) {
         isOpen = false
     }
+    val root = remember { arrayOfNulls<HTMLElement>(1) }
+    // The button is re-rendered as the menu opens and drops focus, so move it to the chosen language.
+    LaunchedEffect(isOpen) {
+        if (isOpen) (root[0]?.querySelector("[data-language-item][aria-current=true]") as? HTMLElement)?.focus()
+    }
+    var refocusButton by remember { mutableStateOf(0) }
+    val closeAndFocusButton = { isOpen = false; refocusButton++; Unit }
+    LaunchedEffect(refocusButton) {
+        if (refocusButton > 0) (root[0]?.querySelector("[aria-haspopup]") as? HTMLElement)?.focus()
+    }
     Box(
-        modifier = modifier.position(Position.Relative).userSelect(UserSelect.None),
-        contentAlignment = Alignment.Center
+        modifier = modifier.position(Position.Relative).userSelect(UserSelect.None)
+            .onKeyDown { event ->
+                if (!isOpen) return@onKeyDown
+                val items = root[0]?.querySelectorAll("[data-language-item]")?.asList() ?: emptyList<org.w3c.dom.Node>()
+                val i = items.indexOf(document.activeElement as org.w3c.dom.Node?)
+                when (event.key) {
+                    "Escape" -> closeAndFocusButton()
+                    "ArrowDown", "ArrowUp" -> {
+                        event.preventDefault()
+                        val down = event.key == "ArrowDown"
+                        val next = if (i < 0) (if (down) 0 else items.lastIndex)
+                        else (i + (if (down) 1 else -1) + items.size) % items.size
+                        (items.getOrNull(next) as? HTMLElement)?.focus()
+                    }
+                }
+            },
+        contentAlignment = Alignment.Center,
+        ref = ref { element -> root[0] = element },
     ) {
         SpanText(
             text = language.code.uppercase(),
@@ -677,7 +748,7 @@ private fun LanguageSwitcher(
                         onClick = {
                             val previousLanguage = language.code
                             language = item
-                            isOpen = false
+                            closeAndFocusButton()
                             trackEvent(
                                 "language-change",
                                 json("from" to previousLanguage, "to" to item.code),
@@ -706,6 +777,7 @@ private fun LanguageItem(
             .userSelect(UserSelect.None)
             .attr("role", "button")
             .attr("tabindex", "0")
+            .attr("data-language-item", "")
             .attr("aria-current", if (isSelected) "true" else "false")
             .attr("lang", language.code)
             .onClick { onClick() }
