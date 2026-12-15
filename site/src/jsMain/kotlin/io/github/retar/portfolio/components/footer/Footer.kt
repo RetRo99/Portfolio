@@ -64,6 +64,9 @@ val FooterLinkStyle = CssStyle {
             .styleModifier {
                 property("display", "inline-block")
                 property("padding-block", "0.75rem")
+                // "Now" and "RSS" are barely 22px wide; the margin keeps the gaps between links as they were.
+                property("padding-inline", "0.25rem")
+                property("margin-inline", "-0.25rem")
             }
     }
 

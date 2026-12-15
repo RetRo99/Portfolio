@@ -26,6 +26,7 @@ import com.varabyte.kobweb.core.layout.Layout
 import com.varabyte.kobweb.core.rememberPageContext
 import com.varabyte.kobwebx.markdown.markdown
 import io.github.retar.portfolio.LocalSetActiveSection
+import io.github.retar.portfolio.components.widgets.tapTarget
 import io.github.retar.portfolio.components.PortfolioSectionId
 import io.github.retar.portfolio.seo.Seo
 import kotlinx.browser.window
@@ -145,7 +146,7 @@ fun MarkdownPage(content: @Composable () -> Unit) {
             Link(
                 path = LinkRes.Internal.Notes,
                 text = "← ${StringRes.ArticleBack.value}",
-                modifier = MonoEyebrowStyle.toModifier().textDecorationLine(TextDecorationLine.None),
+                modifier = MonoEyebrowStyle.toModifier().textDecorationLine(TextDecorationLine.None).tapTarget(),
             )
             val meta = listOfNotNull(
                 date?.let { formatLongDate(it, language) },
@@ -200,9 +201,9 @@ private fun NextNote(note: Note) {
             Link(
                 path = LinkRes.Internal.Notes,
                 text = "← ${StringRes.ArticleBack.value}",
-                modifier = MonoEyebrowStyle.toModifier().textDecorationLine(TextDecorationLine.None),
+                modifier = MonoEyebrowStyle.toModifier().textDecorationLine(TextDecorationLine.None).tapTarget(),
             )
-            A(href = "/feed.xml", attrs = MonoEyebrowStyle.toModifier().toAttrs()) {
+            A(href = "/feed.xml", attrs = MonoEyebrowStyle.toModifier().tapTarget().toAttrs()) {
                 Text(StringRes.ArticleFeed.value)
             }
         }

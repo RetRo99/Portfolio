@@ -471,7 +471,7 @@ private fun ReleaseHistoryRow(release: ParrotRelease) {
             TextLink(
                 url = apk,
                 label = StringRes.DownloadApk.value,
-                modifier = Modifier.styleModifier { property("margin-top", "0.5rem") },
+                modifier = Modifier.styleModifier { property("margin-top", "calc(0.5rem - 12px)") },
                 onClick = { trackEvent("apk-download", kotlin.js.json("version" to release.version)) },
             )
             }

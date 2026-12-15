@@ -120,6 +120,19 @@ fun ResumeDownloadButton(
     ButtonLink(url, label, OutlineButtonStyle.toModifier(), modifier) { trackEvent("resume-download") }
 }
 
+/**
+ * Grows a small text link to a 44px-tall hit area. The vertical padding is cancelled by an equal
+ * negative margin, so the text stays where it was and the surrounding layout does not move.
+ */
+fun Modifier.tapTarget(): Modifier = styleModifier {
+    property("display", "flex")
+    property("align-items", "center")
+    property("box-sizing", "border-box")
+    property("min-height", "44px")
+    property("padding-block", "12px")
+    property("margin-block", "-12px")
+}
+
 @Composable
 fun TextLink(
     url: String,
@@ -134,6 +147,7 @@ fun TextLink(
             .cursor(Cursor.Pointer)
             .textDecorationLine(TextDecorationLine.None)
             .transition(Transition.all(duration = 150.ms))
+            .tapTarget()
             .then(modifier)
             .onClick { onClick?.invoke() },
     ) {
