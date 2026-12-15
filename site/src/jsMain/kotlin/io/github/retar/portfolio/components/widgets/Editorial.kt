@@ -159,7 +159,7 @@ val PhoneRowStyle = CssStyle {
 val PhoneRowItemStyle = CssStyle {
     base {
         Modifier.styleModifier {
-            property("width", "min(62vw, 240px)")
+            property("width", "180px")
             property("flex-shrink", "0")
             property("scroll-snap-align", "center")
         }
