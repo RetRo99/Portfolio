@@ -1,6 +1,7 @@
 package io.github.retar.portfolio.pages
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -128,6 +129,11 @@ fun MarkdownPage(content: @Composable () -> Unit) {
         setActive(PortfolioSectionId.Blog)
     }
 
+    DisposableEffect(path) {
+        val stop = trackReadDepth(path)
+        onDispose { stop() }
+    }
+
     var minutes by remember(path) { mutableStateOf<Int?>(null) }
     val language = Language.current
     val sectionLinkLabel = StringRes.ArticleSectionLink.value
@@ -230,6 +236,37 @@ private fun highlightCode() {
 }
 
 private const val PRISM_SCRIPT_ID = "prism-js"
+
+/**
+ * Sends `article-scroll` with depth 25, 50 and 75 as the reader passes those points of the note,
+ * and `article-read` once its last line is on screen. Each fires at most once per visit to a note.
+ * Only real scrolling counts, so a note that fits on one screen sends nothing.
+ * Returns a function that removes the scroll listener.
+ */
+private fun trackReadDepth(route: String): () -> Unit {
+    val sent = mutableSetOf<Int>()
+    lateinit var listener: (org.w3c.dom.events.Event) -> Unit
+    listener = {
+        val body = document.querySelector(".prose .prose-body")
+        val rect = body?.getBoundingClientRect()
+        if (rect != null && rect.height > 0.0) {
+            val seen = ((window.innerHeight - rect.top) / rect.height) * 100
+            for (mark in READ_DEPTH_MARKS) {
+                if (seen < mark || !sent.add(mark)) continue
+                if (mark == 100) {
+                    trackEvent("article-read", json("route" to route))
+                } else {
+                    trackEvent("article-scroll", json("route" to route, "depth" to mark))
+                }
+            }
+            if (sent.size == READ_DEPTH_MARKS.size) window.removeEventListener("scroll", listener)
+        }
+    }
+    window.addEventListener("scroll", listener, json("passive" to true))
+    return { window.removeEventListener("scroll", listener) }
+}
+
+private val READ_DEPTH_MARKS = listOf(25, 50, 75, 100)
 
 /** Adds a "#" link to every section heading that copies a deep link to it. */
 private fun addHeadingAnchors(root: Element, label: String, copiedLabel: String) {
