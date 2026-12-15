@@ -38,6 +38,8 @@
     color: var(--ink);
     font-size: 1.0625rem;
     line-height: 1.7;
+    /* Room under the sticky header and above the next section, so the meta rows don't touch either edge. */
+    padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 6vw, 5rem);
 }
 
 .prose-body > * { margin-block: 0; }
