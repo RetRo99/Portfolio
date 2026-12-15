@@ -62,6 +62,7 @@ fun BlogPage() {
                     route = note.route,
                     image = note.image,
                     readLabel = StringRes.CtaReadNote.value,
+                    titleIsH2 = true,
                 )
             }
         }

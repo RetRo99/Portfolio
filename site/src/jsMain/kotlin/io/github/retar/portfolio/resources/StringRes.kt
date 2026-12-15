@@ -632,10 +632,10 @@ sealed class StringRes(val en: String, val sl: String, val lv: String) {
         lv = "Izvēlēties valodu"
     )
 
-    data object HomeLink : StringRes(
-        en = "Rok Retar, home",
-        sl = "Rok Retar, domov",
-        lv = "Rok Retar, sākums"
+    data object NavLabel : StringRes(
+        en = "Main",
+        sl = "Glavna navigacija",
+        lv = "Galvenā navigācija"
     )
 
     data object SkipToContent : StringRes(

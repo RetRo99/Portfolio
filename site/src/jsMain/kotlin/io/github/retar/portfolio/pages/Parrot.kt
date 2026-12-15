@@ -434,7 +434,7 @@ private fun VersionHistorySection() {
             }
         },
     ) {
-        EditorialGrid(eyebrow = StringRes.VersionHistory.value, modifier = Modifier.sectionSpacing()) {
+        EditorialGrid(eyebrow = StringRes.VersionHistory.value, modifier = Modifier.sectionSpacing(), labelIsHeading = true) {
             ParrotRes.releases.drop(1).forEach { release ->
                 ReleaseHistoryRow(release)
             }

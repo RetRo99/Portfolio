@@ -34,6 +34,7 @@ import io.github.retar.portfolio.components.widgets.ResumeDownloadButton
 import io.github.retar.portfolio.resources.LinkRes
 import org.jetbrains.compose.web.dom.Text
 import org.jetbrains.compose.web.dom.A
+import org.jetbrains.compose.web.dom.Footer as FooterTag
 import io.github.retar.portfolio.resources.NowRes
 import io.github.retar.portfolio.resources.UsesRes
 import io.github.retar.portfolio.resources.StringRes
@@ -93,11 +94,15 @@ val FooterContainerStyle = CssStyle {
 fun Footer() {
     val palette = sitePalette()
 
-    Box(
-        modifier = Modifier
+    FooterTag(
+        attrs = Modifier
             .fillMaxWidth()
-            .backgroundColor(palette.footerBg),
-        contentAlignment = Alignment.Center,
+            .backgroundColor(palette.footerBg)
+            .styleModifier {
+                property("display", "grid")
+                property("place-items", "center")
+            }
+            .toAttrs(),
     ) {
         PortfolioSection(
             section = PortfolioSectionId.Contact,

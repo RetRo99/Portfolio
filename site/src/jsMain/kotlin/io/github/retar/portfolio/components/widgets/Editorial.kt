@@ -68,11 +68,20 @@ val EditorialGridStyle = CssStyle {
 fun EditorialGrid(
     eyebrow: String,
     modifier: Modifier = Modifier,
+    /** Makes the label the section's real heading, for sections whose items are headings themselves. */
+    labelIsHeading: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     Div(attrs = EditorialGridStyle.toModifier().then(modifier).toAttrs()) {
         Div(attrs = Modifier.styleModifier { property("padding-top", "0.35rem") }.toAttrs()) {
-            SpanText(text = eyebrow.eyebrowText(), modifier = SectionLabelStyle.toModifier())
+            if (labelIsHeading) {
+                H2Text(
+                    text = eyebrow.eyebrowText(),
+                    modifier = SectionLabelStyle.toModifier().styleModifier { property("margin", "0") },
+                )
+            } else {
+                SpanText(text = eyebrow.eyebrowText(), modifier = SectionLabelStyle.toModifier())
+            }
         }
         Div(
             attrs = Modifier.styleModifier {
@@ -251,6 +260,8 @@ fun ArticleRow(
     route: String,
     image: ImageRes,
     readLabel: String,
+    /** h2 on pages whose only heading above is the h1 (/blog); h3 under a section's h2 (home). */
+    titleIsH2: Boolean = false,
 ) {
     val router = rememberPageContext().router
     Link(
@@ -265,7 +276,7 @@ fun ArticleRow(
                     native.preventDefault()
                     native.stopImmediatePropagation()
                     val row = event.currentTarget as? Element
-                    openNote(router, route, row?.querySelector("h3") as? HTMLElement)
+                    openNote(router, route, row?.querySelector("h2, h3") as? HTMLElement)
                 }
             },
     ) {
@@ -297,13 +308,11 @@ fun ArticleRow(
                 property("gap", "0.5rem")
             }.toAttrs(),
         ) {
-            H3Text(
-                text = title,
-                modifier = H3Style.toModifier().styleModifier {
-                    property("color", "var(--row-title, currentColor)")
-                    property("transition", "color 160ms ease")
-                },
-            )
+            val titleModifier = H3Style.toModifier().styleModifier {
+                property("color", "var(--row-title, currentColor)")
+                property("transition", "color 160ms ease")
+            }
+            if (titleIsH2) H2Text(text = title, modifier = titleModifier) else H3Text(text = title, modifier = titleModifier)
             SpanText(
                 text = description,
                 modifier = BodyStyle.toModifier().styleModifier {

@@ -28,6 +28,7 @@ import com.varabyte.kobweb.compose.ui.modifiers.attr
 import com.varabyte.kobweb.compose.ui.modifiers.id
 import com.varabyte.kobweb.compose.ui.modifiers.onKeyDown
 import com.varabyte.kobweb.compose.ui.thenIf
+import org.jetbrains.compose.web.dom.Nav
 import org.jetbrains.compose.web.dom.Span
 import com.varabyte.kobweb.compose.ui.modifiers.alignItems
 import com.varabyte.kobweb.compose.ui.modifiers.rotate
@@ -312,7 +313,6 @@ fun NavHeader() {
                     .alignItems(AlignItems.Baseline)
                     .textDecorationLine(TextDecorationLine.None)
                     .styleModifier { property("display", "flex") }
-                    .attr("aria-label", StringRes.HomeLink.value)
                     .onClick { trackEvent("logo-click") },
             ) {
                 SpanText(
@@ -338,7 +338,9 @@ fun NavHeader() {
                     .displayIfAtLeast(Breakpoint.MD)
                     .alignItems(AlignItems.Center),
             ) {
-                DesktopNavItems()
+                Nav(attrs = Modifier.attr("aria-label", StringRes.NavLabel.value).toAttrs()) {
+                    DesktopNavItems()
+                }
                 Box(
                     modifier = Modifier
                         .width(1.px)
@@ -530,7 +532,9 @@ private fun MobileNavDropdown(onClose: () -> Unit) {
             .styleModifier { property("animation-timing-function", "var(--ease-out)") }
             .onClick { it.stopPropagation() },
     ) {
-        NavItems(onItemClick = onClose)
+        Nav(attrs = Modifier.attr("aria-label", StringRes.NavLabel.value).toAttrs()) {
+            NavItems(onItemClick = onClose)
+        }
         Box(modifier = Modifier.padding(topBottom = 20.px)) {
             HeaderSocialIcons()
         }
@@ -713,7 +717,8 @@ private fun LanguageSwitcher(
                 .cursor(Cursor.Pointer)
                 .attr("aria-haspopup", "true")
                 .attr("aria-expanded", isOpen.toString())
-                .headerButton(StringRes.ChooseLanguage.value) {
+                // The accessible name starts with the visible code, so voice control can say "EN".
+                .headerButton("${language.code.uppercase()}, ${StringRes.ChooseLanguage.value}") {
                     isOpen = !isOpen
                     if (isOpen) onMenuClose()
                 }

@@ -8,6 +8,7 @@ import com.varabyte.kobweb.compose.foundation.layout.Column
 import com.varabyte.kobweb.compose.ui.Alignment
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.styleModifier
+import com.varabyte.kobweb.compose.ui.toAttrs
 import com.varabyte.kobweb.compose.ui.modifiers.backdropFilter
 import com.varabyte.kobweb.compose.ui.modifiers.borderBottom
 import com.varabyte.kobweb.compose.ui.modifiers.boxShadow
@@ -33,6 +34,7 @@ import io.github.retar.portfolio.components.header.NavHeader
 import io.github.retar.portfolio.resources.StringRes
 import io.github.retar.portfolio.styles.sitePalette
 import org.jetbrains.compose.web.dom.A
+import org.jetbrains.compose.web.dom.Header
 import org.jetbrains.compose.web.dom.Text
 import kotlinx.browser.document
 import kotlinx.browser.window
@@ -151,14 +153,16 @@ fun PageLayout(content: @Composable () -> Unit) {
             )
         }
 
-        Box(
-            modifier = NavHeaderStyle
+        Header(
+            attrs = NavHeaderStyle
                 .toModifier()
                 .id(Header_domId)
                 .fillMaxWidth()
                 .position(Position.Sticky)
                 .top(0.px)
                 .zIndex(1)
+                .styleModifier { property("display", "grid") }
+                .toAttrs(),
         ) {
             NavHeader()
         }
