@@ -24,6 +24,7 @@ import io.github.retar.portfolio.styles.H3Style
 import io.github.retar.portfolio.styles.H2Text
 import io.github.retar.portfolio.styles.H3Text
 import io.github.retar.portfolio.styles.MonoEyebrowStyle
+import io.github.retar.portfolio.styles.SectionLabelStyle
 import io.github.retar.portfolio.styles.eyebrowText
 import io.github.retar.portfolio.styles.sitePalette
 import io.github.retar.portfolio.utils.trackEvent
@@ -71,7 +72,7 @@ fun EditorialGrid(
 ) {
     Div(attrs = EditorialGridStyle.toModifier().then(modifier).toAttrs()) {
         Div(attrs = Modifier.styleModifier { property("padding-top", "0.35rem") }.toAttrs()) {
-            SpanText(text = eyebrow.eyebrowText(), modifier = MonoEyebrowStyle.toModifier())
+            SpanText(text = eyebrow.eyebrowText(), modifier = SectionLabelStyle.toModifier())
         }
         Div(
             attrs = Modifier.styleModifier {

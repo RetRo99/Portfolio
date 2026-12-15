@@ -129,6 +129,21 @@ val MonoEyebrowStyle = CssStyle {
     }
 }
 
+/** The label in the left column of a section ("My own app", "Writing"). Bigger than the meta eyebrows so it reads as a heading. */
+val SectionLabelStyle = CssStyle {
+    base {
+        val palette = sitePalette()
+        Modifier
+            .fontSize(14.px)
+            .lineHeight(1.4)
+            .fontWeight(FontWeight.Medium)
+            .fontFamily("Geist Mono", "ui-monospace", "monospace")
+            .letterSpacing(0.12.em)
+            .color(palette.textSecondary)
+            .styleModifier { property("text-transform", "uppercase") }
+    }
+}
+
 val MonoLabelStyle = CssStyle {
     base {
         val palette = sitePalette()
