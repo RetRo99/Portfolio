@@ -6,6 +6,7 @@ import com.varabyte.kobweb.compose.foundation.layout.Column
 import com.varabyte.kobweb.compose.foundation.layout.Row
 import com.varabyte.kobweb.compose.ui.Alignment
 import com.varabyte.kobweb.compose.ui.Modifier
+import com.varabyte.kobweb.compose.ui.modifiers.classNames
 import com.varabyte.kobweb.compose.ui.styleModifier
 import com.varabyte.kobweb.compose.css.Transition
 import com.varabyte.kobweb.compose.css.functions.clamp
@@ -174,6 +175,9 @@ private fun FooterCtaRow() {
 }
 
 @Composable
+private fun footerLinkModifier() = MonoEyebrowStyle.toModifier().then(FooterLinkStyle.toModifier()).classNames("rest-underline")
+
+@Composable
 private fun FooterLinksRow() {
     Row(
         modifier = Modifier.styleModifier {
@@ -184,27 +188,26 @@ private fun FooterLinksRow() {
     ) {
         Link(
             path = LinkRes.Internal.Now,
-            modifier = MonoEyebrowStyle.toModifier().then(FooterLinkStyle.toModifier()),
+            modifier = footerLinkModifier(),
         ) {
             SpanText(text = NowRes.title.value)
         }
         Link(
             path = LinkRes.Internal.Uses,
-            modifier = MonoEyebrowStyle.toModifier().then(FooterLinkStyle.toModifier()),
+            modifier = footerLinkModifier(),
         ) {
             SpanText(text = UsesRes.title.value)
         }
         // A plain anchor: the feed is a file, not a page the client-side router knows about.
         A(
             href = LinkRes.Internal.Feed,
-            attrs = MonoEyebrowStyle.toModifier().then(FooterLinkStyle.toModifier()).toAttrs(),
+            attrs = footerLinkModifier().toAttrs(),
         ) {
             Text("RSS")
         }
         Link(
             path = LinkRes.External.GitHub,
-            modifier = MonoEyebrowStyle.toModifier()
-                .then(FooterLinkStyle.toModifier())
+            modifier = footerLinkModifier()
                 .onClick { trackEvent("social-link-click", json("platform" to "github")) },
             ref = ref { it.asDynamic().setAttribute("rel", "noopener noreferrer") },
         ) {
@@ -212,8 +215,7 @@ private fun FooterLinksRow() {
         }
         Link(
             path = LinkRes.External.LinkedIn,
-            modifier = MonoEyebrowStyle.toModifier()
-                .then(FooterLinkStyle.toModifier())
+            modifier = footerLinkModifier()
                 .onClick { trackEvent("social-link-click", json("platform" to "linkedin")) },
             ref = ref { it.asDynamic().setAttribute("rel", "noopener noreferrer") },
         ) {
@@ -221,8 +223,7 @@ private fun FooterLinksRow() {
         }
         Link(
             path = LinkRes.External.Email,
-            modifier = MonoEyebrowStyle.toModifier()
-                .then(FooterLinkStyle.toModifier())
+            modifier = footerLinkModifier()
                 .onClick { trackEvent("social-link-click", json("platform" to "email")) },
             ref = ref { it.asDynamic().setAttribute("rel", "noopener noreferrer") },
         ) {

@@ -51,7 +51,7 @@ val CodeBlockStyle = CssStyle.base(extraModifier = { SmoothColorStyle.toModifier
     Modifier
         .backgroundColor(palette.codeBackground)
         .color(palette.codeText)
-        .borderRadius(6.px)
+        .borderRadius(8.px)
         .maxWidth(100.percent)
         .overflow { x(Overflow.Auto) }
         .whiteSpace(WhiteSpace.Pre)
@@ -65,7 +65,7 @@ val CodeLabelStyle = CssStyle.base {
         .fontSize(0.75.em)
         .top((-1.75).em)
         .left(0.em)
-        .borderRadius(5.px)
+        .borderRadius(4.px)
         .pointerEvents(PointerEvents.None)
         .styleModifier { property("font-family", "'Geist Mono', ui-monospace, monospace") }
 }

@@ -146,7 +146,7 @@ fun MarkdownPage(content: @Composable () -> Unit) {
             Link(
                 path = LinkRes.Internal.Notes,
                 text = "← ${StringRes.ArticleBack.value}",
-                modifier = MonoEyebrowStyle.toModifier().textDecorationLine(TextDecorationLine.None).tapTarget(),
+                modifier = MonoEyebrowStyle.toModifier().classNames("rest-underline").tapTarget(),
             )
             val meta = listOfNotNull(
                 date?.let { formatLongDate(it, language) },
@@ -201,9 +201,9 @@ private fun NextNote(note: Note) {
             Link(
                 path = LinkRes.Internal.Notes,
                 text = "← ${StringRes.ArticleBack.value}",
-                modifier = MonoEyebrowStyle.toModifier().textDecorationLine(TextDecorationLine.None).tapTarget(),
+                modifier = MonoEyebrowStyle.toModifier().classNames("rest-underline").tapTarget(),
             )
-            A(href = "/feed.xml", attrs = MonoEyebrowStyle.toModifier().tapTarget().toAttrs()) {
+            A(href = "/feed.xml", attrs = MonoEyebrowStyle.toModifier().classNames("rest-underline").tapTarget().toAttrs()) {
                 Text(StringRes.ArticleFeed.value)
             }
         }

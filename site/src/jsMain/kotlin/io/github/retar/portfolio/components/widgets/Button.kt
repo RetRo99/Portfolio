@@ -145,7 +145,6 @@ fun TextLink(
         modifier = DescriptorStyle.toModifier()
             .then(TextLinkStyle.toModifier())
             .cursor(Cursor.Pointer)
-            .textDecorationLine(TextDecorationLine.None)
             .transition(Transition.all(duration = 150.ms))
             .tapTarget()
             .then(modifier)
@@ -168,8 +167,8 @@ val TextLinkStyle = CssStyle {
         Modifier.styleModifier {
             property("color", palette.textPrimary.toString())
             property("text-decoration", "underline")
-            property("text-decoration-color", palette.border.toString())
-            property("text-underline-offset", "0.3em")
+            property("text-decoration-color", "color-mix(in srgb, currentColor 35%, transparent)")
+            property("text-underline-offset", "0.2em")
             property("text-decoration-thickness", "1px")
         }
     }
@@ -193,7 +192,7 @@ val ButtonLinkStyle = CssStyle {
             property("min-height", "2.75rem")
             property("padding", "0 1.125rem")
             property("box-sizing", "border-box")
-            property("border-radius", "6px")
+            property("border-radius", "8px")
             property("font-family", "Geist, system-ui, sans-serif")
             property("font-size", "1rem")
             property("font-weight", "500")

@@ -204,9 +204,11 @@ val FactStyle = CssStyle {
     base {
         val palette = sitePalette()
         Modifier.styleModifier {
-            property("display", "flex")
-            property("flex-direction", "column")
-            property("gap", "0.375rem")
+            // Each fact spans two rows of the list's grid (title, text) so titles and texts line up across columns.
+            property("display", "grid")
+            property("grid-row", "span 2")
+            property("grid-template-rows", "subgrid")
+            property("row-gap", "0.375rem")
             property("padding", "1.125rem 0 1.25rem")
             property("border-top", "1px solid ${palette.border}")
         }
@@ -288,7 +290,7 @@ fun ArticleRow(
         Div(
             attrs = Modifier.styleModifier {
                 property("aspect-ratio", "16 / 9")
-                property("border-radius", "6px")
+                property("border-radius", "8px")
                 property("overflow", "hidden")
             }.toAttrs(),
         ) {

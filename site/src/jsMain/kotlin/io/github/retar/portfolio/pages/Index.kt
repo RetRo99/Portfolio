@@ -133,7 +133,7 @@ val HeroPortraitStyle = CssStyle {
         Modifier.styleModifier {
             property("width", "min(46vw, 180px)")
             property("aspect-ratio", "4 / 5")
-            property("border-radius", "10px")
+            property("border-radius", "8px")
             property("overflow", "hidden")
             property("background", palette.surface.toString())
             property("order", "-1")
