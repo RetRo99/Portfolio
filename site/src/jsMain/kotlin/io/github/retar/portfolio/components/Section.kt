@@ -17,6 +17,7 @@ import io.github.retar.portfolio.LocalSetActiveSection
 import io.github.retar.portfolio.components.header.NavHeaderHeight
 import org.jetbrains.compose.web.css.CSSLengthValue
 import org.jetbrains.compose.web.css.px
+import kotlinx.browser.window
 import org.w3c.dom.HTMLElement
 
 @Composable
@@ -37,7 +38,9 @@ fun PortfolioSection(
 
             val observer = IntersectionObserver(options) { entries ->
                 entries.forEach { entry ->
-                    if (entry.isIntersecting) {
+                    // Only the home page spies on scroll; /blog and /parrot set their own item (the shared
+                    // contact section would otherwise steal it).
+                    if (entry.isIntersecting && window.location.pathname.trimEnd('/').isEmpty()) {
                         setActive(section)
                     }
                 }
