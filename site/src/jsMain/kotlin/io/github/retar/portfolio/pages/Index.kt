@@ -291,7 +291,11 @@ private fun ParrotShowcaseSection() {
                 }
             }
 
-            FactList(items = parrotFeatures())
+            // Three facts only: the full list lives on the Parrot page, the landing just points there.
+            FactList(
+                items = parrotFeatures(),
+                modifier = Modifier.styleModifier { property("--fact-columns", "3") },
+            )
 
             Div(attrs = Modifier.actionRow().toAttrs()) {
                 PrimaryButton(
@@ -319,11 +323,6 @@ private fun parrotFeatures(): List<Pair<String, String>> = listOf(
     StringRes.ParrotFeature1Title.value to StringRes.ParrotFeature1Desc.value,
     StringRes.ParrotFeature2Title.value to StringRes.ParrotFeature2Desc.value,
     StringRes.ParrotFeature3Title.value to StringRes.ParrotFeature3Desc.value,
-    StringRes.ParrotFeature4Title.value to StringRes.ParrotFeature4Desc.value,
-    StringRes.ParrotFeature5Title.value to StringRes.ParrotFeature5Desc.value,
-    StringRes.ParrotFeature6Title.value to StringRes.ParrotFeature6Desc.value,
-    StringRes.ParrotFeature7Title.value to StringRes.ParrotFeature7Desc.value,
-    StringRes.ParrotFeature8Title.value to StringRes.ParrotFeature8Desc.value,
 )
 
 @Composable

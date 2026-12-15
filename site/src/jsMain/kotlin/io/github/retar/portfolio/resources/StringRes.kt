@@ -159,9 +159,9 @@ sealed class StringRes(val en: String, val sl: String, val lv: String) {
     )
 
     data object ParrotSubhead : StringRes(
-        en = "A reader for your own ebooks and audiobooks on Android and in your browser. It highlights the text as the narrator reads and remembers where you are in every version of a book. Built with Kotlin Multiplatform; an iPhone version is in the works.",
-        sl = "Bralnik za lastne e-knjige in zvočne knjige na Androidu in v brskalniku. Med pripovedovanjem označuje besedilo in si zapomni, kje ste v vsaki različici knjige. Zgrajen s Kotlin Multiplatform; različica za iPhone je v pripravi.",
-        lv = "Lasītājs jūsu e-grāmatām un audiogrāmatām Android ierīcēs un pārlūkā. Tas izceļ tekstu, kamēr diktors lasa, un atceras, kur esat katrā grāmatas versijā. Veidots ar Kotlin Multiplatform; iPhone versija top."
+        en = "A reader for your own ebooks and audiobooks, on Android and in the browser. It highlights the text as the narrator reads. Built with Kotlin Multiplatform.",
+        sl = "Bralnik za lastne e-knjige in zvočne knjige, na Androidu in v brskalniku. Med pripovedovanjem označuje besedilo. Zgrajen s Kotlin Multiplatform.",
+        lv = "Lasītājs jūsu e-grāmatām un audiogrāmatām Android ierīcēs un pārlūkā. Tas izceļ tekstu, kamēr diktors lasa. Veidots ar Kotlin Multiplatform."
     )
 
     data object ParrotFeature1Title : StringRes(
@@ -171,9 +171,9 @@ sealed class StringRes(val en: String, val sl: String, val lv: String) {
     )
 
     data object ParrotFeature1Desc : StringRes(
-        en = "For ebooks with synced narration, such as those made with Storyteller, each sentence lights up as it is read.",
-        sl = "Pri e-knjigah s sinhronizirano pripovedjo, na primer tistih iz Storytellerja, se vsak stavek osvetli, ko je prebran.",
-        lv = "E-grāmatām ar sinhronizētu stāstījumu, piemēram, no Storyteller, katrs teikums iedegas, kad tas tiek nolasīts."
+        en = "Each sentence lights up as the narrator reads it.",
+        sl = "Vsak stavek se osvetli, ko ga pripovedovalec prebere.",
+        lv = "Katrs teikums iedegas, kad diktors to nolasa."
     )
 
     data object ParrotFeature2Title : StringRes(
@@ -183,9 +183,9 @@ sealed class StringRes(val en: String, val sl: String, val lv: String) {
     )
 
     data object ParrotFeature2Desc : StringRes(
-        en = "No audiobook? A downloaded voice reads any ebook aloud. Chapters are prepared ahead so playback has no gaps, and the text never leaves the phone.",
-        sl = "Ni zvočne knjige? Prenesen glas prebere katero koli e-knjigo. Poglavja se pripravijo vnaprej, zato predvajanje teče brez premorov, besedilo pa ne zapusti telefona.",
-        lv = "Nav audiogrāmatas? Lejupielādēta balss nolasa jebkuru e-grāmatu. Nodaļas tiek sagatavotas iepriekš, lai atskaņošana būtu bez pauzēm, un teksts nepamet tālruni."
+        en = "No audiobook? A voice on your device reads any ebook aloud, and the text never leaves it.",
+        sl = "Ni zvočne knjige? Glas na napravi prebere katero koli e-knjigo, besedilo pa ostane na njej.",
+        lv = "Nav audiogrāmatas? Balss jūsu ierīcē nolasa jebkuru e-grāmatu, un teksts to nepamet."
     )
 
     data object ParrotFeature3Title : StringRes(
@@ -195,69 +195,9 @@ sealed class StringRes(val en: String, val sl: String, val lv: String) {
     )
 
     data object ParrotFeature3Desc : StringRes(
-        en = "Link the ebook and the audiobook of a book and Parrot shows where you are in each, then moves the others to the matching place when you ask.",
-        sl = "Povežite e-knjigo in zvočno knjigo in Parrot pokaže, kje ste v vsaki, ter na zahtevo premakne ostale na ustrezno mesto.",
-        lv = "Sasaistiet grāmatas e-grāmatu un audiogrāmatu, un Parrot parāda, kur esat katrā no tām, un pēc pieprasījuma pārvieto pārējās uz atbilstošo vietu."
-    )
-
-    data object ParrotFeature4Title : StringRes(
-        en = "Your library, your server",
-        sl = "Vaša knjižnica, vaš strežnik",
-        lv = "Jūsu bibliotēka, jūsu serveris"
-    )
-
-    data object ParrotFeature4Desc : StringRes(
-        en = "Connect the Storyteller or Audiobookshelf server you already run, browse OPDS catalogues such as Project Gutenberg, or open your own EPUB, PDF and comic files. Books go straight from the server to the device.",
-        sl = "Povežite strežnik Storyteller ali Audiobookshelf, ki ga že uporabljate, brskajte po katalogih OPDS, kot je Project Gutenberg, ali odprite lastne datoteke EPUB, PDF in stripe. Knjige gredo neposredno s strežnika na napravo.",
-        lv = "Pievienojiet savu Storyteller vai Audiobookshelf serveri, pārlūkojiet OPDS katalogus, piemēram, Project Gutenberg, vai atveriet savus EPUB, PDF un komiksu failus. Grāmatas nonāk tieši no servera ierīcē."
-    )
-
-    data object ParrotFeature5Title : StringRes(
-        en = "Highlights, notes and a dictionary",
-        sl = "Poudarki, opombe in slovar",
-        lv = "Izcēlumi, piezīmes un vārdnīca"
-    )
-
-    data object ParrotFeature5Desc : StringRes(
-        en = "Four highlight colours, notes in the margin and one list of everything you marked, exportable as Markdown. Tap a word for an offline definition.",
-        sl = "Štiri barve poudarkov, opombe ob robu in en seznam vsega, kar ste označili, z izvozom v Markdown. Tapnite besedo za razlago brez povezave.",
-        lv = "Četras izcēlumu krāsas, piezīmes malās un viens saraksts ar visu atzīmēto, ko var eksportēt kā Markdown. Pieskarieties vārdam, lai redzētu skaidrojumu bezsaistē."
-    )
-
-    data object ParrotFeature6Title : StringRes(
-        en = "Parrot Cloud",
-        sl = "Parrot Cloud",
-        lv = "Parrot Cloud"
-    )
-
-    data object ParrotFeature6Desc : StringRes(
-        en = "No server? Parrot Cloud keeps your reading position, highlights, notes and statistics in sync on every device you sign in to. Free and open to everyone.",
-        sl = "Nimate strežnika? Parrot Cloud sinhronizira vaše mesto branja, poudarke, zapiske in statistiko na vseh napravah, v katere se prijavite. Brezplačen in odprt za vse.",
-        lv = "Nav servera? Parrot Cloud sinhronizē jūsu lasīšanas vietu, izcēlumus, piezīmes un statistiku visās ierīcēs, kurās piesakāties. Bez maksas un atvērts visiem."
-    )
-
-    data object ParrotFeature7Title : StringRes(
-        en = "Made for e-ink",
-        sl = "Narejeno za e-ink",
-        lv = "Radīts e-ink ekrāniem"
-    )
-
-    data object ParrotFeature7Desc : StringRes(
-        en = "A black-and-white theme with no animation, clear outlines and larger type, for e-readers that run Android.",
-        sl = "Črno-bela tema brez animacij, z jasnimi obrobami in večjo pisavo, za bralnike z Androidom.",
-        lv = "Melnbalta tēma bez animācijām, ar skaidrām kontūrām un lielāku burtu izmēru e-lasītājiem ar Android."
-    )
-
-    data object ParrotFeature8Desc : StringRes(
-        en = "Time read and listened by day and by book, streaks and every session, computed on the device and synced through Parrot Cloud.",
-        sl = "Čas branja in poslušanja po dnevih in knjigah, nizi in vsaka seja, izračunani na napravi in sinhronizirani prek Parrot Cloud.",
-        lv = "Lasīšanas un klausīšanās laiks pa dienām un grāmatām, sērijas un katra sesija, aprēķināti ierīcē un sinhronizēti caur Parrot Cloud."
-    )
-
-    data object ParrotFeature8Title : StringRes(
-        en = "Reading statistics",
-        sl = "Statistika branja",
-        lv = "Lasīšanas statistika"
+        en = "Switch between the ebook and the audiobook without losing your place.",
+        sl = "Preklapljajte med e-knjigo in zvočno knjigo, ne da bi izgubili mesto.",
+        lv = "Pārslēdzieties starp e-grāmatu un audiogrāmatu, nezaudējot vietu."
     )
 
     data object CtaReadNote : StringRes(

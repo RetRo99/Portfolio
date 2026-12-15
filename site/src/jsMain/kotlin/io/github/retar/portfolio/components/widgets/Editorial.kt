@@ -185,7 +185,7 @@ val FactListStyle = CssStyle {
         }
     }
     Breakpoint.MD {
-        Modifier.styleModifier { property("grid-template-columns", "repeat(2, minmax(0, 1fr))") }
+        Modifier.styleModifier { property("grid-template-columns", "repeat(var(--fact-columns, 2), minmax(0, 1fr))") }
     }
 }
 
