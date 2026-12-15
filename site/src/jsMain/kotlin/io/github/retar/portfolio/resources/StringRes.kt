@@ -59,7 +59,7 @@ sealed class StringRes(val en: String, val sl: String, val lv: String) {
     data object CtaReadNotes : StringRes(
         en = "Read my engineering notes",
         sl = "Preberite moje inženirske zapise",
-        lv = "Lasīt manas inženiertehniskās piezīmes"
+        lv = "Lasīt manas inženierijas piezīmes"
     )
 
     data object Descriptor : StringRes(
@@ -200,12 +200,6 @@ sealed class StringRes(val en: String, val sl: String, val lv: String) {
         lv = "Pārslēdzieties starp e-grāmatu un audiogrāmatu, nezaudējot vietu."
     )
 
-    data object CtaReadNote : StringRes(
-        en = "Read the note",
-        sl = "Preberi zapis",
-        lv = "Lasīt piezīmi"
-    )
-
     data object CtaOpenCaseStudy : StringRes(
         en = "Read the Parrot case study",
         sl = "Preberite študijo primera Parrot",
@@ -213,14 +207,14 @@ sealed class StringRes(val en: String, val sl: String, val lv: String) {
     )
 
     data object NotesEyebrow : StringRes(
-        en = "// writing",
-        sl = "// pisanje",
-        lv = "// raksti"
+        en = "// notes",
+        sl = "// zapisi",
+        lv = "// piezīmes"
     )
 
     data object NotesTitle : StringRes(
         en = "Engineering notes",
-        sl = "Inženirske zabeležke",
+        sl = "Inženirski zapisi",
         lv = "Inženierijas piezīmes"
     )
 
@@ -292,7 +286,7 @@ sealed class StringRes(val en: String, val sl: String, val lv: String) {
 
     data object NavBlog : StringRes(
         en = "Notes",
-        sl = "Zabeležke",
+        sl = "Zapisi",
         lv = "Piezīmes"
     )
 
@@ -574,8 +568,8 @@ sealed class StringRes(val en: String, val sl: String, val lv: String) {
 
     data class NotesSeeAll(val count: Int) : StringRes(
         en = "All $count notes →",
-        sl = "Vseh $count zapisov →",
-        lv = "Visas $count piezīmes →"
+        sl = "${if (count % 100 in 3..4) "Vsi" else "Vseh"} $count ${if (count % 100 in 3..4) "zapisi" else "zapisov"} →",
+        lv = "Visas $count ${latvianNotes(count)} →"
     )
 
     data class ArticleMinutes(val minutes: Int) : StringRes(
@@ -943,4 +937,11 @@ sealed class StringRes(val en: String, val sl: String, val lv: String) {
         sl = "Odprt sem za vodilne vloge v mobilnem razvoju, selitve na Kotlin Multiplatform in arhitekturo Android. Živim v Sloveniji in delam na daljavo po vsej EU. Ponudba za delo, pregled selitve ali le vprašanje o KMP: pišite mi na rok.retar@gmail.com.",
         lv = "Esmu atvērts vecākā mobilo lietotņu inženiera lomām, Kotlin Multiplatform migrācijām un Android arhitektūras darbam. Dzīvoju Slovēnijā un strādāju attālināti visā ES. Darba piedāvājums, migrācijas pārskats vai vienkārši jautājums par KMP: rakstiet man uz rok.retar@gmail.com."
     )
+}
+
+/** Latvian counts: 1, 21, 31... take the singular, 10-19 and multiples of ten the genitive plural, the rest the plural. */
+private fun latvianNotes(count: Int): String = when {
+    count % 10 == 0 || count % 100 in 11..19 -> "piezīmju"
+    count % 10 == 1 -> "piezīme"
+    else -> "piezīmes"
 }

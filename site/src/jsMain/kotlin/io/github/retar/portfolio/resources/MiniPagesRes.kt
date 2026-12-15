@@ -77,7 +77,7 @@ object NowRes {
             ),
         ),
         ListGroup(
-            eyebrow = Copy(en = "// writing", sl = "// pisanje", lv = "// raksti"),
+            eyebrow = Copy(en = "// notes", sl = "// zapisi", lv = "// piezīmes"),
             entries = listOf(
                 ListEntry(
                     title = Copy(
@@ -86,9 +86,9 @@ object NowRes {
                         lv = "Vairāk inženierijas piezīmju",
                     ),
                     body = Copy(
-                        en = "Write-ups of what it takes to run Kotlin Multiplatform in production, from the build to the App Store. Follow along with the RSS feed.",
+                        en = "Notes on what it takes to run Kotlin Multiplatform in production, from the build to the App Store. Follow along with the RSS feed.",
                         sl = "Zapisi o tem, kaj zahteva Kotlin Multiplatform v produkciji, od gradnje do App Storea. Spremljate jih lahko prek vira RSS.",
-                        lv = "Raksti par to, ko prasa Kotlin Multiplatform ražošanā, no būvēšanas līdz App Store. Sekojiet līdzi RSS plūsmā.",
+                        lv = "Piezīmes par to, ko prasa Kotlin Multiplatform ražošanā, no būvēšanas līdz App Store. Sekojiet līdzi RSS plūsmā.",
                     ),
                 ),
             ),

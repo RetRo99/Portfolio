@@ -129,7 +129,7 @@ val MonoEyebrowStyle = CssStyle {
     }
 }
 
-/** The label in the left column of a section ("My own app", "Writing"). Bigger than the meta eyebrows so it reads as a heading. */
+/** The label in the left column of a section ("My own app", "Notes"). Bigger than the meta eyebrows so it reads as a heading. */
 val SectionLabelStyle = CssStyle {
     base {
         val palette = sitePalette()

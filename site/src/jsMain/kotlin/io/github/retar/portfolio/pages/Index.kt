@@ -511,7 +511,6 @@ private fun ArticlesSection() {
                         description = note.description.value,
                         route = note.route,
                         image = note.image,
-                        readLabel = StringRes.CtaReadNote.value,
                     )
                 }
             }

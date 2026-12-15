@@ -16,6 +16,7 @@ import com.varabyte.kobweb.silk.components.text.SpanText
 import com.varabyte.kobweb.silk.style.CssStyle
 import com.varabyte.kobweb.silk.style.base
 import com.varabyte.kobweb.silk.style.breakpoint.Breakpoint
+import com.varabyte.kobweb.silk.style.selectors.focusVisible
 import com.varabyte.kobweb.silk.style.selectors.hover
 import com.varabyte.kobweb.silk.style.toModifier
 import io.github.retar.portfolio.resources.ImageRes
@@ -247,7 +248,12 @@ val ArticleRowStyle = CssStyle {
             property("padding", "1.5rem 0")
         }
     }
+    // The title lights up on hover and keyboard focus; it stands in for a "Read the note" line.
     hover {
+        val palette = sitePalette()
+        Modifier.styleModifier { property("--row-title", palette.accent.toString()) }
+    }
+    focusVisible {
         val palette = sitePalette()
         Modifier.styleModifier { property("--row-title", palette.accent.toString()) }
     }
@@ -259,7 +265,6 @@ fun ArticleRow(
     description: String,
     route: String,
     image: ImageRes,
-    readLabel: String,
     /** h2 on pages whose only heading above is the h1 (/blog); h3 under a section's h2 (home). */
     titleIsH2: Boolean = false,
 ) {
@@ -322,10 +327,6 @@ fun ArticleRow(
                     property("line-height", "1.5")
                     property("overflow", "hidden")
                 },
-            )
-            SpanText(
-                text = "$readLabel →",
-                modifier = MonoEyebrowStyle.toModifier().styleModifier { property("margin-top", "0.25rem") },
             )
         }
     }
