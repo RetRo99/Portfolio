@@ -14,6 +14,12 @@ object NotesRes {
     /** Newest first. The order drives the home page list and each note's "next note" link. */
     val all = listOf(
         Note(
+            route = LinkRes.Internal.KokoroThreadsArticle,
+            title = StringRes.KokoroThreadsArticleTitle,
+            description = StringRes.KokoroThreadsArticleDesc,
+            image = ImageRes.KokoroThreadsArticle,
+        ),
+        Note(
             route = LinkRes.Internal.DroidSimArticle,
             title = StringRes.DroidSimArticleTitle,
             description = StringRes.DroidSimArticleDesc,

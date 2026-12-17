@@ -338,6 +338,18 @@ sealed class StringRes(val en: String, val sl: String, val lv: String) {
         lv = "Project Gutenberg OPDS kataloga pārlūkošana"
     )
 
+    data object KokoroThreadsArticleTitle : StringRes(
+        en = "More threads made Kokoro slower: ONNX Runtime TTS on Android phones",
+        sl = "Več niti je Kokoro upočasnilo: ONNX Runtime TTS na telefonih Android",
+        lv = "Vairāk pavedienu Kokoro padarīja lēnāku: ONNX Runtime TTS Android tālruņos"
+    )
+
+    data object KokoroThreadsArticleDesc : StringRes(
+        en = "Kokoro text-to-speech on ONNX Runtime, benched on two Android phones and a tablet: why 4 threads beat 6 and 8 on big.LITTLE chips, how the S24 capped its fastest core while thermal status still said 0, and the longer run that corrected my first conclusion.",
+        sl = "Kokoro za pretvorbo besedila v govor na ONNX Runtime, izmerjen na dveh telefonih Android in tablici: zakaj 4 niti premagajo 6 in 8 na čipih big.LITTLE, kako je S24 omejil najhitrejše jedro, medtem ko je termični status še vedno kazal 0, in daljši test, ki je popravil moj prvi zaključek.",
+        lv = "Kokoro teksta pārvēršana runā ar ONNX Runtime, izmērīta divos Android tālruņos un planšetē: kāpēc 4 pavedieni pārspēj 6 un 8 big.LITTLE mikroshēmās, kā S24 ierobežoja ātrāko kodolu, kamēr termiskais statuss joprojām rādīja 0, un garākais tests, kas izlaboja manu pirmo secinājumu."
+    )
+
     data object DroidSimArticleTitle : StringRes(
         en = "DroidSim: running a real Android app on a Mac without an emulator",
         sl = "DroidSim: prava aplikacija za Android na Macu brez emulatorja",
