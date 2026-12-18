@@ -16,6 +16,23 @@ object ParrotRes {
 
     val releases = listOf(
         ParrotRelease(
+            version = "1.0.9",
+            date = "2026-12-16",
+            apkUrl = "https://github.com/RetRo99/Portfolio/releases/download/parrot-v1.0.9/parrot-1.0.9.apk",
+            features = listOf(
+                "Dragging the reader's progress bar previews where you will land, with one tap to go back",
+                "Servers, Ask and speech setups sync between devices while keeping server addresses on the device",
+            ),
+            improvements = listOf(
+                "The web app shows a Retry button if it fails to start",
+            ),
+            bugFixes = listOf(
+                "Highlights, notes and saved reading places open at the right spot more reliably",
+                "Google sign-in no longer gets lost when switching to the browser and back",
+                "A failing Audiobookshelf or Storyteller sync no longer holds up the other",
+            )
+        ),
+        ParrotRelease(
             version = "1.0.0",
             date = "2026-12-12",
             features = listOf(

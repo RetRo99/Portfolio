@@ -16,7 +16,6 @@ import com.varabyte.kobweb.silk.style.breakpoint.Breakpoint
 import com.varabyte.kobweb.silk.style.toModifier
 import io.github.retar.portfolio.LocalSetActiveSection
 import io.github.retar.portfolio.components.PortfolioSectionId
-import io.github.retar.portfolio.components.widgets.DownloadButton
 import io.github.retar.portfolio.components.widgets.EditorialGrid
 import io.github.retar.portfolio.components.widgets.PhoneRowItemStyle
 import io.github.retar.portfolio.components.widgets.PhoneRowStyle
@@ -405,18 +404,24 @@ private fun LatestReleaseSection() {
             SpanText(text = latest.date, modifier = CaptionStyle.toModifier())
         }
         ReleaseNotes(latest)
-        Div {
-            val apk = latest.apkUrl
-            if (apk != null) {
-                DownloadButton(
+        Div(
+            attrs = Modifier.styleModifier {
+                property("display", "flex")
+                property("flex-wrap", "wrap")
+                property("align-items", "center")
+                property("gap", "0.75rem 1.25rem")
+            }.toAttrs(),
+        ) {
+            PrimaryButton(
+                url = ParrotRes.GOOGLE_PLAY_URL,
+                label = StringRes.ParrotGooglePlay.value,
+                onClick = { trackEvent("google-play-click", kotlin.js.json("from" to "latest-release")) },
+            )
+            latest.apkUrl?.let { apk ->
+                TextLink(
                     url = apk,
-                    label = StringRes.ParrotDownloadLatest(latest.version).value,
-                )
-            } else {
-                PrimaryButton(
-                    url = ParrotRes.GOOGLE_PLAY_URL,
-                    label = StringRes.ParrotGooglePlay.value,
-                    onClick = { trackEvent("google-play-click", kotlin.js.json("from" to "latest-release")) },
+                    label = StringRes.DownloadApk.value,
+                    onClick = { trackEvent("apk-download", kotlin.js.json("version" to latest.version)) },
                 )
             }
         }
