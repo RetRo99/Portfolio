@@ -56,6 +56,8 @@ import kotlinx.browser.window
 
 private const val VERSION_HISTORY_ID = "version-history"
 
+private fun currentSearch(): String = runCatching { window.location.search }.getOrDefault("")
+
 @Page
 @Layout(".components.layouts.PageLayout")
 @Composable
@@ -197,12 +199,12 @@ private fun ParrotHero() {
                 }.toAttrs(),
             ) {
                 PrimaryButton(
-                    url = ParrotRes.GOOGLE_PLAY_URL,
+                    url = ParrotRes.googlePlayUrl(currentSearch()),
                     label = StringRes.ParrotGooglePlay.value,
                     onClick = { trackEvent("google-play-click") },
                 )
                 TextLink(
-                    url = ParrotRes.WEB_APP_URL,
+                    url = ParrotRes.webAppUrl(currentSearch()),
                     label = StringRes.ParrotWebApp.value,
                     onClick = { trackEvent("web-app-click") },
                 )
@@ -278,7 +280,7 @@ private fun WebAppSection() {
             SpanText(text = StringRes.ParrotWebDesc.value, modifier = BodyStyle.toModifier().measure(66))
             Div(attrs = Modifier.styleModifier { property("margin-top", "0.5rem") }.toAttrs()) {
                 PrimaryButton(
-                    url = ParrotRes.WEB_APP_URL,
+                    url = ParrotRes.webAppUrl(currentSearch()),
                     label = StringRes.ParrotWebApp.value,
                     onClick = { trackEvent("web-app-click", kotlin.js.json("from" to "web-section")) },
                 )
@@ -413,7 +415,7 @@ private fun LatestReleaseSection() {
             }.toAttrs(),
         ) {
             PrimaryButton(
-                url = ParrotRes.GOOGLE_PLAY_URL,
+                url = ParrotRes.googlePlayUrl(currentSearch()),
                 label = StringRes.ParrotGooglePlay.value,
                 onClick = { trackEvent("google-play-click", kotlin.js.json("from" to "latest-release")) },
             )

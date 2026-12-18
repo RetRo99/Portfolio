@@ -1,5 +1,7 @@
 package io.github.retar.portfolio.resources
 
+import org.w3c.dom.url.URLSearchParams
+
 data class ParrotRelease(
     val version: String,
     val date: String,
@@ -13,6 +15,33 @@ data class ParrotRelease(
 object ParrotRes {
     const val GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.lunariastudios.retro99.parrot"
     const val WEB_APP_URL = "https://parrotapp.dev/"
+
+    private val utmKeys = listOf("utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content")
+
+    private fun resolvedUtms(search: String): URLSearchParams {
+        val incoming = URLSearchParams(search)
+        val out = URLSearchParams()
+        utmKeys.forEach { key ->
+            val value = incoming.get(key)?.trim()
+            if (!value.isNullOrEmpty()) out.set(key, value)
+        }
+        if (out.get("utm_source") == null) {
+            out.set("utm_source", "retar_app")
+            out.set("utm_medium", "portfolio")
+        }
+        return out
+    }
+
+    fun googlePlayUrl(search: String): String {
+        val referrer = resolvedUtms(search).toString()
+        val encoded = URLSearchParams().apply { set("referrer", referrer) }.toString()
+        return "$GOOGLE_PLAY_URL&$encoded"
+    }
+
+    fun webAppUrl(search: String): String {
+        val query = resolvedUtms(search).toString()
+        return if (query.isEmpty()) WEB_APP_URL else "$WEB_APP_URL?$query"
+    }
 
     val releases = listOf(
         ParrotRelease(
